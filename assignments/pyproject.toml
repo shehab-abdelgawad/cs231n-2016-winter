@@ -1,0 +1,27 @@
+[project]
+name = "cs231n-assignments"
+version = "0.1.0"
+description = "CS231n (Winter 2016) assignments, ported to Python 3.11"
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "numpy>=2.0",
+    "scipy>=1.13",
+    "matplotlib>=3.8",
+    "pillow>=10.0",
+    # Only needed for assignment3/ImageGradients.ipynb, whose setup cell does
+    # `import skimage.io`. The import is unused, but it is how the course ships
+    # the notebook, so the dependency stays rather than editing the cell.
+    "scikit-image>=0.24",
+    "h5py>=3.11",
+    "jupyterlab>=4.2",
+    "ipywidgets>=8.1",
+    "cython>=3.0",
+    "setuptools>=70.0",
+]
+
+# The three assignments each ship their own `cs231n` package; they are imported
+# from the working directory, never installed. Nothing here is a buildable
+# distribution.
+[tool.uv]
+package = false
